@@ -65,11 +65,11 @@ export default async function handler(req, res) {
     body: JSON.stringify({
       from: 'KON.X.ION <events@konxion.us>',
       to: [email],
-      subject: "You're on the list — KON.X.ION · July 18",
+      subject: "You're on the list — KON.X.ION",
       html: `<div style="font-family:sans-serif;max-width:480px;padding:32px;background:#000;color:#fff;">
         <h2 style="color:#04c80a;margin:0 0 6px;letter-spacing:0.1em;font-size:22px;">KON.X.ION</h2>
         <p style="color:rgba(255,255,255,0.45);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;margin:0 0 32px;">
-          Saturday, July 18 · Bethel Lozana, Guatapé
+          Next date coming soon
         </p>
         <p style="font-size:16px;color:rgba(255,255,255,0.85);line-height:1.7;margin:0 0 24px;">
           ${safeName ? `Hey ${safeName} — you're` : "You're"} on the list. We'll be in touch with updates, lineup reveals, and early access before tickets sell out.
@@ -83,7 +83,7 @@ export default async function handler(req, res) {
           </div>
         </div>
         <a href="https://konxion.us" style="display:inline-block;background:rgba(4,200,10,0.9);color:#000;font-family:sans-serif;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;text-decoration:none;padding:14px 32px;border-radius:999px;">
-          Get Tickets →
+          Visit konxion.us →
         </a>
         <p style="margin:28px 0 0;color:rgba(255,255,255,0.25);font-size:11px;">
           You received this because you subscribed at konxion.us. Reply to unsubscribe.

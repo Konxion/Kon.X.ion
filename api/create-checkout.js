@@ -1,4 +1,7 @@
 const ORIGIN = 'https://konxion.us';
+
+// Sales paused between events: set to false to reopen checkout
+const SALES_PAUSED = true;
 const GA_PRICE_CENTS = 3500;
 const MAX_GA_TICKETS = 111;
 
@@ -29,6 +32,7 @@ async function countSoldTickets(stripeKey) {
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+  if (SALES_PAUSED) return res.status(410).json({ error: 'Sales are closed. Next date coming soon.' });
 
   const ip = req.headers['x-forwarded-for']?.split(',')[0].trim() ?? 'unknown';
   if (isRateLimited(ip)) return res.status(429).json({ error: 'Too many requests' });

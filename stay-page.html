@@ -164,7 +164,7 @@
     <div style="background:rgba(4,200,10,0.06);border:0.5px solid rgba(4,200,10,0.32);border-radius:20px;padding:24px;margin-bottom:14px;">
       <div style="font-family:'Josefin Sans',sans-serif;font-size:11px;letter-spacing:0.38em;text-transform:uppercase;color:rgba(4,220,10,1);text-shadow:0 0 8px rgba(4,255,10,0.9),0 0 20px rgba(4,220,10,0.8),0 0 50px rgba(4,200,10,0.5),0 0 90px rgba(4,160,8,0.2);margin-bottom:10px;" data-i18n="stay-reserve-label">Reserve a Cabin</div>
       <div style="font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:300;color:rgba(255,255,255,1);line-height:1.75;margin-bottom:18px;" data-i18n="stay-reserve-body">Each cabin is all-inclusive — your stay and party entry in one. Spots are limited.</div>
-      <button onclick="openBookingModal()" style="display:block;width:100%;text-align:center;background:rgba(4,200,10,0.9);color:#000;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;font-weight:500;padding:16px 24px;border-radius:999px;border:none;cursor:pointer;" data-i18n="stay-cta">Book</button>
+      <button onclick="location.href='/'" style="display:block;width:100%;text-align:center;background:rgba(4,200,10,0.9);color:#000;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;font-weight:500;padding:16px 24px;border-radius:999px;border:none;cursor:pointer;" data-i18n="stay-cta">Next date coming soon</button>
       <div id="bookErr" style="display:none;color:rgba(200,60,40,0.85);font-family:'DM Sans',sans-serif;font-size:12px;text-align:center;margin-top:12px;"></div>
     </div>
 
@@ -175,14 +175,14 @@
 <div id="bookingModal" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:24px;">
   <div style="background:#0a1a0c;border:0.5px solid rgba(4,200,10,0.3);border-radius:20px;width:100%;max-width:400px;padding:28px 24px;">
     <div style="font-family:'Josefin Sans',sans-serif;font-size:11px;letter-spacing:0.35em;text-transform:uppercase;color:rgba(4,220,10,1);text-shadow:0 0 8px rgba(4,255,10,0.9),0 0 20px rgba(4,220,10,0.8),0 0 50px rgba(4,200,10,0.5);margin-bottom:6px;" data-i18n="stay-reserve-label">Reserve a Cabin</div>
-    <div style="font-family:'DM Sans',sans-serif;font-size:12px;color:rgba(255,255,255,0.4);letter-spacing:0.05em;margin-bottom:20px;" data-i18n="cb-sub-stay">All-inclusive · Admission + Stay · July 18</div>
+    <div style="font-family:'DM Sans',sans-serif;font-size:12px;color:rgba(255,255,255,0.4);letter-spacing:0.05em;margin-bottom:20px;" data-i18n="cb-sub-stay">All-inclusive · Admission + Stay</div>
     <input id="bookName" type="text" autocomplete="name" placeholder="Full Name" style="display:block;width:100%;padding:14px 16px;border-radius:12px;border:0.5px solid rgba(4,200,10,0.3);background:rgba(4,200,10,0.06);color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;margin-bottom:12px;outline:none;">
     <select id="bookType" style="display:block;width:100%;padding:14px 16px;border-radius:12px;border:0.5px solid rgba(4,200,10,0.3);background:rgba(4,200,10,0.06);color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;margin-bottom:20px;outline:none;appearance:none;-webkit-appearance:none;cursor:pointer;">
       <option value="" disabled selected data-i18n="cb-select-prompt">Select cabin type</option>
       <option value="luxury" data-i18n="cb-opt-lux">Luxury Cabin — $419 (sleeps 2–4)</option>
       <option value="premium" data-i18n="cb-opt-prem">Premium Cabin — $249 (sleeps 4)</option>
     </select>
-    <button id="bookBtn" onclick="submitCabinBooking()" style="display:block;width:100%;padding:15px;border-radius:999px;border:none;background:rgba(4,200,10,0.9);color:#000;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;font-weight:500;cursor:pointer;margin-bottom:10px;" data-i18n="stay-cta">Book</button>
+    <button id="bookBtn" onclick="submitCabinBooking()" style="display:block;width:100%;padding:15px;border-radius:999px;border:none;background:rgba(4,200,10,0.9);color:#000;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;font-weight:500;cursor:pointer;margin-bottom:10px;" data-i18n="stay-cta">Next date coming soon</button>
     <button onclick="closeBookingModal()" style="display:block;width:100%;padding:12px;border-radius:999px;border:0.5px solid rgba(255,255,255,0.15);background:transparent;color:rgba(255,255,255,0.45);font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;" data-i18n="modal-cancel">Cancel</button>
     <div id="bookModalErr" style="display:none;color:rgba(200,60,40,0.85);font-family:'DM Sans',sans-serif;font-size:12px;text-align:center;margin-top:10px;"></div>
   </div>
@@ -451,8 +451,8 @@ const translations = {
     'cabin4-sub': '2 Double Beds',
     'stay-reserve-label': 'Reserve a Cabin',
     'stay-reserve-body': 'Each cabin is all-inclusive — your stay and party entry in one. Spots are limited.',
-    'stay-cta': 'Book',
-    'cb-sub-stay': 'All-inclusive · Admission + Stay · July 18',
+    'stay-cta': 'Next date coming soon',
+    'cb-sub-stay': 'All-inclusive · Admission + Stay',
     'cb-select-prompt': 'Select cabin type',
     'cb-opt-lux': 'Luxury Cabin — $419 (sleeps 2–4)',
     'cb-opt-prem': 'Premium Cabin — $249 (sleeps 4)',
@@ -481,8 +481,8 @@ const translations = {
     'cabin4-sub': '2 Camas Dobles',
     'stay-reserve-label': 'Reserva una Cabaña',
     'stay-reserve-body': 'Cada cabaña es todo incluido — tu estadía y entrada al party en uno. Los cupos son limitados.',
-    'stay-cta': 'Reservar',
-    'cb-sub-stay': 'Todo incluido · Admisión + Estadía · 18 de julio',
+    'stay-cta': 'Próxima fecha muy pronto',
+    'cb-sub-stay': 'Todo incluido · Admisión + Estadía',
     'cb-select-prompt': 'Selecciona tipo de cabaña',
     'cb-opt-lux': 'Cabaña Lujo — $419 (2–4 personas)',
     'cb-opt-prem': 'Cabaña Premium — $249 (4 personas)',
