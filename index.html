@@ -9,14 +9,14 @@
 <meta property="og:url" content="https://konxion.us/">
 <meta property="og:title" content="KON.X.ION">
 <meta property="og:description" content="Next date coming soon · Guatapé, Colombia">
-<meta property="og:image" content="https://konxion.us/entorno-bethel1.jpeg">
+<meta property="og:image" content="https://konxion.us/og-image.jpg">
 <script src="https://js.stripe.com/v3/"></script>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="KON.X.ION">
 <meta name="twitter:description" content="Next date coming soon · Guatapé, Colombia">
-<meta name="twitter:image" content="https://konxion.us/entorno-bethel1.jpeg">
+<meta name="twitter:image" content="https://konxion.us/og-image.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎧</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1520,12 +1520,6 @@
   html.entry-home #tabBar { opacity: 1 !important; pointer-events: all !important; }
   html.entry-home #langBtn { opacity: 1 !important; pointer-events: all !important; }
   html.entry-home #homeLogoBtn { opacity: 1 !important; pointer-events: all !important; }
-  html.entry-home #bethelCenter { opacity: 1 !important; }
-  html.entry-stay #hero { visibility: hidden !important; }
-  html.entry-stay #stayPage { opacity: 1 !important; pointer-events: all !important; transition: none !important; }
-  html.entry-stay #tabBar { opacity: 1 !important; pointer-events: all !important; }
-  html.entry-stay #langBtn { opacity: 1 !important; pointer-events: all !important; }
-  html.entry-stay #homeLogoBtn { opacity: 1 !important; pointer-events: all !important; }
   html.entry-eventinfo #hero { visibility: hidden !important; }
   html.entry-eventinfo #festivalInfoPage { opacity: 1 !important; pointer-events: all !important; transition: none !important; }
   html.entry-eventinfo #homeLogoBtn { opacity: 1 !important; pointer-events: all !important; }
@@ -1713,7 +1707,6 @@ document.addEventListener('gesturestart', function(e) {
 }, { passive: false });
 </script>
 <script>if (location.pathname === '/home') document.documentElement.classList.add('entry-home');</script>
-<script>if (location.pathname === '/stay') document.documentElement.classList.add('entry-stay');</script>
 <script>if (location.pathname === '/eventinfo') document.documentElement.classList.add('entry-eventinfo');</script>
 <script>if (location.pathname === '/gettinghere') document.documentElement.classList.add('entry-gettinghere');</script>
 <script>if (location.pathname === '/shop') document.documentElement.classList.add('entry-shop');</script>
@@ -1752,10 +1745,6 @@ document.addEventListener('gesturestart', function(e) {
         <span style="font-size:16px;">📍</span>
         <span data-i18n="nav-getting">Getting Here</span>
       </button>
-      <button class="music-drop-item" onclick="openStay();closePlanDrop();">
-        <span style="font-size:16px;">🛖</span>
-        <span data-i18n="nav-stay">Stay</span>
-      </button>
     </div>
   </div>
   <div class="tab-dropdown-wrap" id="shopDropWrap">
@@ -1774,8 +1763,6 @@ document.addEventListener('gesturestart', function(e) {
   @media (max-width: 767px) { #langBtn { display:none !important; } }
   @media (max-width: 767px) { #homeLogoBtn { display:none !important; } }
   @media (max-width: 767px) { #journeyContent { padding-top: 22vh !important; padding-bottom: 10vh !important; } }
-  @media (max-width: 767px) { #bethelCenter { top: 39%; } }
-  @media (min-width: 768px) { #bethelCenter { top: 54%; } }
   @media (min-width: 768px) { #langBtnMobile { display:none !important; } }
   @media (min-width: 768px) { #cabin4CloseBtn { top: 72px !important; } }
 </style>
@@ -1818,7 +1805,7 @@ document.addEventListener('gesturestart', function(e) {
   </div>
   <div class="tab-card">
     <div class="tab-card-title" data-i18n="venue-title">Venue</div>
-    <div class="tab-card-sub">Bethel Lozana · Guatapé, Colombia</div>
+    <div class="tab-card-sub">Guatapé, Colombia</div>
     <div style="color:rgba(255,255,255,0.7);font-size:12px;" data-i18n="transport">Directions and transport details coming soon.</div>
   </div>
   <div class="tab-card">
@@ -1846,135 +1833,6 @@ document.addEventListener('gesturestart', function(e) {
 </div>
 
 
-
-<!-- ═══ STAY PAGE ═══ -->
-<div id="stayPage" style="position:fixed;inset:0;z-index:40;background:#000;opacity:0;pointer-events:none;transition:opacity 0.4s ease;">
-  <!-- Photo slideshow background -->
-  <div id="stayBgSlides" style="position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;">
-    <div class="stay-slide" style="background-image:url('stay-bg-1.jpeg');"></div>
-    <div class="stay-slide" style="background-image:url('stay-bg-2.jpeg');"></div>
-    <div class="stay-slide" style="background-image:url('stay-bg-3.jpeg');"></div>
-    <div class="stay-slide" style="background-image:url('stay-bg-4.jpeg');"></div>
-    <div class="stay-slide" style="background-image:url('stay-bg-5.jpeg');"></div>
-  </div>
-  <!-- Dark overlay for readability -->
-  <div style="position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom, rgba(0,0,0,0.32) 0%, rgba(0,0,0,0.18) 50%, rgba(0,0,0,0.42) 100%);"></div>
-  <!-- Inner scroll container -->
-  <div id="stayScroll" style="position:absolute;inset:0;z-index:2;overflow-y:scroll;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;height:100%;">
-  <button onclick="closeStay()" class="back-btn" id="stayBack" data-i18n="back-btn">← Back</button>
-
-  <div style="padding:120px 24px 60px;max-width:520px;margin:0 auto;position:relative;z-index:1;">
-    <div style="text-align:center;margin-bottom:48px;">
-      <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:52px;color:#fff;letter-spacing:0.06em;line-height:1;margin-bottom:10px;" data-i18n="stay-title">Stay</div>
-      <div style="font-family:'Josefin Sans',sans-serif;font-size:10px;letter-spacing:0.35em;text-transform:uppercase;color:rgba(4,200,10,0.8);" data-i18n="stay-subtitle">Cabin Rentals · Guatapé</div>
-    </div>
-
-    <!-- CABIN DETAILS — first -->
-    <div class="stay-card" style="border:0.5px solid rgba(4,200,10,0.28);border-radius:20px;padding:24px;margin-bottom:14px;">
-      <div style="font-family:'Josefin Sans',sans-serif;font-size:14px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(4,220,10,1);text-shadow:0 0 8px rgba(4,220,10,1),0 0 24px rgba(4,220,10,0.7);margin-bottom:16px;" data-i18n="stay-details-label">Cabin Details</div>
-      <div>
-        <!-- Luxury cabin row -->
-        <div onclick="openCabinLuxModal()" style="cursor:pointer;padding:14px 0 16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <div style="font-family:'Josefin Sans',sans-serif;font-size:9px;letter-spacing:0.32em;text-transform:uppercase;color:rgba(4,220,10,0.8);" data-i18n="stay-lux-tier">Luxury</div>
-            <span style="font-size:10px;letter-spacing:0.15em;color:rgba(4,220,10,1);font-family:'Josefin Sans',sans-serif;text-transform:uppercase;text-shadow:0 0 8px rgba(4,220,10,0.8);white-space:nowrap;border:0.5px solid rgba(4,220,10,0.5);border-radius:999px;padding:5px 12px;">View ›</span>
-          </div>
-          <div style="font-family:'DM Sans',sans-serif;font-size:18px;font-weight:400;color:rgba(255,255,255,0.95);letter-spacing:0.01em;margin-bottom:4px;text-shadow:0 1px 10px rgba(0,0,0,0.9);" data-i18n="stay-lux-name">4 cabins · Sleeps 2 or 4</div>
-          <div style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:300;color:rgba(255,255,255,0.65);letter-spacing:0.03em;margin-bottom:14px;text-shadow:0 1px 8px rgba(0,0,0,0.9);" data-i18n="stay-lux-beds">California King or 2 double beds</div>
-          <div style="font-family:'Josefin Sans',sans-serif;font-size:18px;letter-spacing:0.08em;color:rgba(4,220,10,1);text-shadow:0 0 12px rgba(4,220,10,0.45),0 1px 8px rgba(0,0,0,0.9);">$419 <span style="font-size:11px;font-weight:300;color:rgba(255,255,255,0.55);letter-spacing:0.14em;">· COP 1,500,000</span></div>
-        </div>
-        <div style="height:0.5px;background:rgba(4,200,10,0.2);"></div>
-        <!-- Premium cabin row -->
-        <div onclick="openCabin4Modal()" style="cursor:pointer;padding:16px 0 6px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <div style="font-family:'Josefin Sans',sans-serif;font-size:9px;letter-spacing:0.32em;text-transform:uppercase;color:rgba(4,220,10,0.8);" data-i18n="stay-prem-tier">Premium</div>
-            <span style="font-size:10px;letter-spacing:0.15em;color:rgba(4,220,10,1);font-family:'Josefin Sans',sans-serif;text-transform:uppercase;text-shadow:0 0 8px rgba(4,220,10,0.8);white-space:nowrap;border:0.5px solid rgba(4,220,10,0.5);border-radius:999px;padding:5px 12px;">View ›</span>
-          </div>
-          <div style="font-family:'DM Sans',sans-serif;font-size:18px;font-weight:400;color:rgba(255,255,255,0.95);letter-spacing:0.01em;margin-bottom:4px;text-shadow:0 1px 10px rgba(0,0,0,0.9);" data-i18n="stay-prem-name">5 cabins · Sleeps 4</div>
-          <div style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:300;color:rgba(255,255,255,0.65);letter-spacing:0.03em;margin-bottom:14px;text-shadow:0 1px 8px rgba(0,0,0,0.9);" data-i18n="stay-prem-beds">2 double beds</div>
-          <div style="font-family:'Josefin Sans',sans-serif;font-size:18px;letter-spacing:0.08em;color:rgba(4,220,10,1);text-shadow:0 0 12px rgba(4,220,10,0.45);">$249 <span style="font-size:11px;font-weight:300;color:rgba(255,255,255,0.38);letter-spacing:0.14em;">· COP 900,000</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- WHAT'S INCLUDED -->
-    <div class="stay-card" style="border:0.5px solid rgba(4,200,10,0.28);border-radius:20px;padding:24px;margin-bottom:14px;">
-      <div style="margin-bottom:20px;">
-        <div style="font-family:'Josefin Sans',sans-serif;font-size:14px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(4,220,10,1);text-shadow:0 0 8px rgba(4,220,10,1),0 0 24px rgba(4,220,10,0.7);margin-bottom:6px;" data-i18n="stay-included-label">What's Included</div>
-        <div data-i18n="stay-included-note" style="font-family:'Josefin Sans',sans-serif;font-size:9px;letter-spacing:0.2em;color:rgba(4,220,10,0.65);text-transform:uppercase;">With cabin rental</div>
-      </div>
-      <!-- Welcome -->
-      <div style="font-family:'Josefin Sans',sans-serif;font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:rgba(4,200,10,0.9);margin-bottom:8px;" data-i18n="stay-group-welcome">Welcome</div>
-      <div style="font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:300;color:rgba(255,255,255,0.95);line-height:1.75;margin-bottom:20px;text-shadow:0 1px 10px rgba(0,0,0,0.85);" data-i18n="stay-welcome-body">· Welcome drink upon arrival<br>· Free breakfast</div>
-      <div style="height:0.5px;background:rgba(4,200,10,0.18);margin-bottom:18px;"></div>
-      <!-- Activities -->
-      <div style="font-family:'Josefin Sans',sans-serif;font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:rgba(4,200,10,0.9);margin-bottom:8px;" data-i18n="stay-group-activities">Activities</div>
-      <div style="font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:300;color:rgba(255,255,255,0.95);line-height:1.75;margin-bottom:20px;text-shadow:0 1px 10px rgba(0,0,0,0.85);" data-i18n="stay-activities-body">· Free padel class at <a href="https://www.instagram.com/lamayoriapadelclub/" target="_blank" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">@lamayoriapadelclub</a> (2 people)<br>· Kayak</div>
-      <div style="height:0.5px;background:rgba(4,200,10,0.18);margin-bottom:18px;"></div>
-      <!-- Amenities -->
-      <div style="font-family:'Josefin Sans',sans-serif;font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:rgba(4,200,10,0.9);margin-bottom:8px;" data-i18n="stay-group-amenities">Amenities</div>
-      <div style="font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:300;color:rgba(255,255,255,0.95);line-height:1.75;text-shadow:0 1px 10px rgba(0,0,0,0.85);" data-i18n="stay-amenities-body">· Hot tub<br>· Room service<br>· WiFi</div>
-    </div>
-
-
-    <!-- BOOK -->
-    <div class="stay-card" style="border:0.5px solid rgba(4,200,10,0.28);border-radius:20px;padding:24px;margin-bottom:14px;">
-      <div style="font-family:'Josefin Sans',sans-serif;font-size:14px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(4,220,10,1);text-shadow:0 0 8px rgba(4,220,10,1),0 0 24px rgba(4,220,10,0.7);margin-bottom:12px;" data-i18n="stay-reserve-label">Reserve a Cabin</div>
-      <div style="font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:300;color:rgba(255,255,255,1);line-height:1.75;margin-bottom:18px;" data-i18n="stay-reserve-body">Each cabin is all-inclusive — your stay and party entry in one. Spots are limited.</div>
-      <button onclick="openCabinSheet()" style="display:block;width:100%;text-align:center;background:rgba(4,200,10,0.9);color:#000;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;font-weight:500;padding:16px 24px;border-radius:999px;border:none;cursor:pointer;" data-i18n="next-date-btn">Next date coming soon</button>
-    </div>
-
-    <!-- LOGO -->
-    <div style="text-align:center;margin-top:36px;">
-      <img src="konxion-logo.png" alt="KON.X.ION" style="width:min(72%,320px);filter:invert(1) drop-shadow(0 0 18px rgba(4,220,10,0.45));opacity:0.92;">
-    </div>
-    <div class="legal-footer">
-      <button onclick="openLegal('privacy')" class="legal-link">Privacy Policy</button>
-      <button onclick="openLegal('california')" class="legal-link">California Privacy Notice</button>
-      <button onclick="openLegal('terms')" class="legal-link">Terms of Sale</button>
-      <button onclick="openLegal('ticket-terms')" class="legal-link">Festival Ticket Terms</button>
-      <button onclick="openLegal('terms-of-use')" class="legal-link">Terms of Use</button>
-    </div>
-
-  </div><!-- end content -->
-  </div><!-- end stayScroll -->
-</div>
-
-<!-- ═══ CABIN 4 PHOTO MODAL ═══ -->
-<div id="cabin4Modal" onclick="closeCabin4Modal()" style="position:fixed;inset:0;z-index:110;background:rgba(0,0,0,0.95);opacity:0;pointer-events:none;transition:opacity 0.3s ease;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;">
-  <button id="cabin4CloseBtn" onclick="closeCabin4Modal()" style="position:absolute;top:24px;right:24px;background:none;border:none;color:rgba(255,255,255,0.6);font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;">✕</button>
-  <div onclick="event.stopPropagation()" style="display:flex;flex-direction:column;align-items:center;width:100%;max-width:480px;">
-    <div style="font-family:'Josefin Sans',sans-serif;font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(4,200,10,0.8);margin-bottom:6px;" data-i18n="cabin4-label">4-Person Cabin</div>
-    <div style="font-family:'DM Sans',sans-serif;font-size:12px;color:rgba(255,255,255,0.35);letter-spacing:0.08em;margin-bottom:24px;" data-i18n="cabin4-sub">2 Double Beds</div>
-    <div style="position:relative;width:100%;">
-      <div id="cabin4Track" style="width:100%;border-radius:16px;overflow:hidden;background:rgba(255,255,255,0.04);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;">
-        <img id="cabin4Img" src="" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;display:none;">
-        <div id="cabin4Placeholder" style="color:rgba(255,255,255,0.15);font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:0.1em;text-align:center;">Photos coming soon</div>
-      </div>
-      <button id="cabin4Prev" onclick="cabin4Slide(-1)" style="display:none;position:absolute;left:12px;top:50%;transform:translateY(-50%);background:transparent;border:none;-webkit-appearance:none;appearance:none;color:rgba(255,255,255,0.8);font-size:28px;cursor:pointer;line-height:1;padding:0;text-shadow:0 1px 6px rgba(0,0,0,0.8);">‹</button>
-      <button id="cabin4Next" onclick="cabin4Slide(1)" style="display:none;position:absolute;right:12px;top:50%;transform:translateY(-50%);background:transparent;border:none;-webkit-appearance:none;appearance:none;color:rgba(255,255,255,0.8);font-size:28px;cursor:pointer;line-height:1;padding:0;text-shadow:0 1px 6px rgba(0,0,0,0.8);">›</button>
-    </div>
-    <div id="cabin4Dots" style="display:flex;gap:6px;margin-top:16px;"></div>
-  </div>
-</div>
-
-<!-- ═══ CABIN LUXURY PHOTO MODAL ═══ -->
-<div id="cabinLuxModal" onclick="closeCabinLuxModal()" style="position:fixed;inset:0;z-index:110;background:rgba(0,0,0,0.95);opacity:0;pointer-events:none;transition:opacity 0.3s ease;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;">
-  <button onclick="closeCabinLuxModal()" style="position:absolute;top:24px;right:24px;background:none;border:none;color:rgba(255,255,255,0.6);font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;">✕</button>
-  <div onclick="event.stopPropagation()" style="display:flex;flex-direction:column;align-items:center;width:100%;max-width:480px;">
-    <div style="font-family:'Josefin Sans',sans-serif;font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(4,200,10,0.8);margin-bottom:6px;">4 Luxury Cabins</div>
-    <div style="font-family:'DM Sans',sans-serif;font-size:12px;color:rgba(255,255,255,0.35);letter-spacing:0.08em;margin-bottom:24px;">2 Double Beds</div>
-    <div style="position:relative;width:100%;">
-      <div id="cabinLuxTrack" style="width:100%;border-radius:16px;overflow:hidden;background:rgba(255,255,255,0.04);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;">
-        <img id="cabinLuxImg" src="" loading="lazy" alt="" style="width:100%;height:100%;object-fit:cover;display:none;">
-        <div id="cabinLuxPlaceholder" style="color:rgba(255,255,255,0.15);font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:0.1em;text-align:center;">Photos coming soon</div>
-      </div>
-      <button id="cabinLuxPrev" onclick="cabinLuxSlide(-1)" style="display:none;position:absolute;left:12px;top:50%;transform:translateY(-50%);background:transparent;border:none;-webkit-appearance:none;appearance:none;color:rgba(255,255,255,0.8);font-size:28px;cursor:pointer;line-height:1;padding:0;text-shadow:0 1px 6px rgba(0,0,0,0.8);">‹</button>
-      <button id="cabinLuxNext" onclick="cabinLuxSlide(1)" style="display:none;position:absolute;right:12px;top:50%;transform:translateY(-50%);background:transparent;border:none;-webkit-appearance:none;appearance:none;color:rgba(255,255,255,0.8);font-size:28px;cursor:pointer;line-height:1;padding:0;text-shadow:0 1px 6px rgba(0,0,0,0.8);">›</button>
-    </div>
-    <div id="cabinLuxDots" style="display:flex;gap:6px;margin-top:16px;"></div>
-  </div>
-</div>
 
 <!-- ═══ SHOP PAGE ═══ -->
 <div id="shopPage" style="position:fixed;inset:0;z-index:40;background:#000;opacity:0;pointer-events:none;transition:opacity 0.4s ease;overflow-y:auto;-webkit-overflow-scrolling:touch;">
@@ -2183,44 +2041,11 @@ document.addEventListener('gesturestart', function(e) {
       </div>
     </div>
 
-    <!-- VENUE -->
-    <div class="venue-card">
-      <div class="venue-inner">
-        <div class="info-card-title" data-i18n="fi-venue-title">Venue</div>
-        <a href="https://bethellozana.com/" target="_blank" rel="noopener noreferrer" class="venue-name">Bethel Lozana</a>
-        <div class="venue-location">Guatapé · Antioquia · Colombia</div>
-        <div class="venue-pills">
-          <a href="https://bethellozana.com/" target="_blank" rel="noopener noreferrer" class="em-pill-btn">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            Website
-          </a>
-          <a href="https://www.instagram.com/bethel_lozana_guatape/" target="_blank" rel="noopener noreferrer" class="em-pill-btn">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            Instagram
-          </a>
-        </div>
-      </div>
-      <div class="venue-map">
-        <iframe
-          src="https://maps.google.com/maps?q=6.2341,-75.1561&z=15&output=embed&hl=en"
-          loading="lazy" title="Bethel Lozana, Guatapé" referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
-        <a href="https://www.google.com/maps/place/Bethel+Lozana/@6.2341,-75.1561,15z" target="_blank" rel="noopener noreferrer" class="venue-map-strip">
-          <div>
-            <div class="venue-map-label">Guatapé, Antioquia</div>
-            <div class="venue-map-hint" data-i18n="fi-map-tap">Tap to open in Maps</div>
-          </div>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(4,220,10,0.85)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        </a>
-      </div>
-    </div>
-
     <!-- ADMISSION + RSVP CTA -->
     <div class="admission-card">
       <div class="info-card-title" data-i18n="fi-admission-title">Admission</div>
-      <div class="info-card-body" data-i18n="fi-admission-body"><span class="bullet-green">·</span> Day Pass — $35 USD<br><span class="bullet-green">·</span> Book a Cabin — Entry Included</div>
+      <div class="info-card-body" data-i18n="fi-admission-body"><span class="bullet-green">·</span> Day Pass — $35 USD</div>
       <button class="rsvp-cta" onclick="openRsvpSheet()" data-i18n="next-date-btn">Next date coming soon</button>
-      <button onclick="openStay()" style="display:block;width:100%;margin-top:10px;padding:15px;border-radius:999px;border:1px solid rgba(4,200,10,0.55);background:transparent;color:rgba(4,200,10,0.9);font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;font-weight:500;cursor:pointer;" data-i18n="fi-cabin-btn">View Cabins</button>
     </div>
 
     <!-- DETAILS ROW -->
@@ -2270,18 +2095,18 @@ document.addEventListener('gesturestart', function(e) {
         <span class="gh-eyebrow-text" data-i18n="next-date-btn">Next date coming soon</span>
         <div class="gh-eyebrow-line rev"></div>
       </div>
-      <div class="gh-venue-name">Bethel Lozana</div>
-      <div class="gh-venue-location">Guatapé · Antioquia · Colombia</div>
+      <div class="gh-venue-name">Guatapé</div>
+      <div class="gh-venue-location">Antioquia · Colombia</div>
       <div class="gh-map-btns">
-        <a href="https://maps.apple.com/?ll=6.2341,-75.1561&q=Bethel+Lozana&t=m" target="_blank" rel="noopener" class="gh-map-btn" aria-label="Open in Apple Maps">
+        <a href="https://maps.apple.com/?q=Guatap%C3%A9,+Antioquia,+Colombia" target="_blank" rel="noopener" class="gh-map-btn" aria-label="Open in Apple Maps">
           <span class="gh-map-btn-icon" style="background:linear-gradient(135deg,#3FCF6E,#4DC8F0,#3B8BF5);" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M12 5.5C9.51 5.5 7.5 7.51 7.5 10c0 3.75 4.5 9 4.5 9s4.5-5.25 4.5-9c0-2.49-2.01-4.5-4.5-4.5zm0 6.25a1.75 1.75 0 110-3.5 1.75 1.75 0 010 3.5z" fill="white"/></svg></span>
           Apple Maps
         </a>
-        <a href="https://www.google.com/maps?q=6.2341,-75.1561" target="_blank" rel="noopener" class="gh-map-btn" aria-label="Open in Google Maps">
+        <a href="https://www.google.com/maps?q=Guatap%C3%A9,+Antioquia,+Colombia" target="_blank" rel="noopener" class="gh-map-btn" aria-label="Open in Google Maps">
           <span class="gh-map-btn-icon" style="background:#fff;" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/><path d="M12 2v7.5A2.5 2.5 0 0014.5 7C14.5 4.57 13.38 2 12 2z" fill="#FBBC04"/><path d="M12 9.5A2.5 2.5 0 019.5 7C9.5 4.57 10.62 2 12 2v7.5z" fill="#34A853"/><circle cx="12" cy="9" r="2.5" fill="white"/></svg></span>
           Google Maps
         </a>
-        <a href="https://waze.com/ul?ll=6.2341,-75.1561&navigate=yes" target="_blank" rel="noopener" class="gh-map-btn" aria-label="Open in Waze">
+        <a href="https://waze.com/ul?q=Guatap%C3%A9%2C%20Antioquia%2C%20Colombia" target="_blank" rel="noopener" class="gh-map-btn" aria-label="Open in Waze">
           <span class="gh-map-btn-icon" style="background:#33CCFF;" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24"><ellipse cx="12" cy="11" rx="9" ry="8.5" fill="#33CCFF"/><circle cx="9.2" cy="10" r="1.3" fill="#1A1A1A"/><circle cx="14.8" cy="10" r="1.3" fill="#1A1A1A"/><path d="M9 13.5c.8 1.2 5.2 1.2 6 0" stroke="#1A1A1A" stroke-width="1.1" stroke-linecap="round" fill="none"/><circle cx="16.5" cy="17.5" r="2" fill="#FFCC00"/><circle cx="9.5" cy="19" r="1.5" fill="#FFCC00"/></svg></span>
           Waze
         </a>
@@ -2325,27 +2150,6 @@ document.addEventListener('gesturestart', function(e) {
     <div class="rideshare-note" role="note">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
       <div class="rideshare-text" data-i18n="gh-rideshare">No car? <strong>Uber, InDriver,</strong> and local taxis are available from Medellín.</div>
-    </div>
-
-    <!-- ON ARRIVAL DIVIDER -->
-    <div class="gh-section-divider" aria-hidden="true">
-      <div class="gh-section-divider-line"></div>
-      <span class="gh-section-divider-label" data-i18n="gh-divider-arrival">On Arrival</span>
-      <div class="gh-section-divider-line"></div>
-    </div>
-
-    <!-- ARRIVAL — PARKING + SHUTTLES -->
-    <div class="arrival-card">
-      <div class="arrival-title" data-i18n="gh-arrival-title">When You Arrive</div>
-      <div class="arrival-items">
-        <div class="arrival-item">
-          <div class="arrival-item-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><text x="12" y="17" text-anchor="middle" font-family="'DM Sans',sans-serif" font-weight="700" font-size="13" fill="currentColor" stroke="none">P</text></svg>
-          </div>
-          <div class="arrival-item-label" data-i18n="gh-parking-title">Parking</div>
-          <div class="arrival-item-value" data-i18n="gh-parking-val">Provided on site</div>
-        </div>
-      </div>
     </div>
 
     <!-- FOOTER CONTACT -->
@@ -2523,13 +2327,13 @@ document.addEventListener('gesturestart', function(e) {
 <template id="legal-terms">
   <h1>Terms of Sale</h1>
   <div class="legal-sub">KonXion · Last updated May 2026</div>
-  <p>These terms govern the purchase of tickets and cabin bookings for the KonXion event on Saturday, July 18, 2026, at Bethel Lozana, Guatapé, Colombia. By completing a purchase on konxion.us you agree to these terms.</p>
+  <p>These terms govern the purchase of tickets and cabin bookings for the KonXion event on Saturday, July 18, 2026, in Guatapé, Colombia. By completing a purchase on konxion.us you agree to these terms.</p>
   <h2>The event</h2>
-  <p>KonXion is an open-air music event featuring international DJs. Doors open at 3PM and the event runs until 5AM on Sunday, July 19, 2026. The venue is Bethel Lozana, Guatapé, Antioquia, Colombia.</p>
+  <p>KonXion is an open-air music event featuring international DJs. Doors open at 3PM and the event runs until 5AM on Sunday, July 19, 2026. The event takes place in Guatapé, Antioquia, Colombia.</p>
   <h2>General admission tickets</h2>
   <p>General admission tickets are <strong style="color:rgba(255,255,255,0.85);">$35 USD</strong> per person. Maximum 10 tickets per transaction. Capacity is limited to 120 attendees.</p>
   <h2>Cabin bookings</h2>
-  <p>Cabin packages include event admission plus one night's accommodation at Bethel Lozana.</p>
+  <p>Cabin packages include event admission plus one night's accommodation.</p>
   <ul>
     <li><strong style="color:rgba(255,255,255,0.85);">Luxury Cabin — $419 USD</strong> · Sleeps 2–4 · King or two double beds</li>
     <li><strong style="color:rgba(255,255,255,0.85);">Premium Cabin — $249 USD</strong> · Sleeps up to 4 · Two double beds</li>
@@ -2561,7 +2365,7 @@ document.addEventListener('gesturestart', function(e) {
 
 <template id="legal-ticket-terms">
   <h1>Festival Ticket Terms</h1>
-  <div class="legal-sub">KonXion · Saturday July 18 · Bethel Lozana, Guatapé</div>
+  <div class="legal-sub">KonXion · Saturday July 18 · Guatapé, Colombia</div>
   <p>These terms apply to all attendees of KonXion. By entering the event you confirm that you have read and agree to these terms.</p>
   <h2>Entry requirements</h2>
   <ul>
@@ -2571,7 +2375,7 @@ document.addEventListener('gesturestart', function(e) {
     <li>No re-entry once you have left the venue.</li>
   </ul>
   <h2>What's included</h2>
-  <p>General admission provides access to all music stages and common areas for the full duration of the event (3PM Saturday — 5AM Sunday). Cabin guests receive a private room at Bethel Lozana plus general admission.</p>
+  <p>General admission provides access to all music stages and common areas for the full duration of the event (3PM Saturday — 5AM Sunday). Cabin guests receive a private room plus general admission.</p>
   <h2>Prohibited items</h2>
   <ul>
     <li>Professional cameras, recording devices, or video equipment</li>
@@ -2584,9 +2388,9 @@ document.addEventListener('gesturestart', function(e) {
   <h2>Conduct</h2>
   <p>KonXion is a respectful and inclusive space. Any behaviour that is abusive, discriminatory, or endangers the safety of others will result in immediate removal from the event without refund. The organiser's decision is final.</p>
   <h2>Health & safety</h2>
-  <p>Bethel Lozana is an outdoor venue in Guatapé, Antioquia. Attendees should be prepared for varying weather conditions. Basic first aid will be available on site. In the event of a medical emergency, contact event staff immediately.</p>
+  <p>The event is held outdoors in Guatapé, Antioquia. Attendees should be prepared for varying weather conditions. Basic first aid will be available on site. In the event of a medical emergency, contact event staff immediately.</p>
   <h2>Liability</h2>
-  <p>Attendance is at your own risk. KonXion and Bethel Lozana are not responsible for loss, theft, or damage to personal property. The organisers shall not be liable for any injury or loss arising from attendance, except as required by mandatory law.</p>
+  <p>Attendance is at your own risk. KonXion is not responsible for loss, theft, or damage to personal property. The organisers shall not be liable for any injury or loss arising from attendance, except as required by mandatory law.</p>
   <h2>Force majeure</h2>
   <p>KonXion reserves the right to modify the programme, lineup, or schedule at any time due to circumstances beyond its control. No refund is owed for lineup changes.</p>
   <h2>Contact</h2>
@@ -2716,10 +2520,6 @@ document.addEventListener('gesturestart', function(e) {
   </div>
   <div style="position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,0.72) 100%);"></div>
   <div style="position:absolute;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0px,transparent 2px,rgba(0,0,0,0.04) 2px,rgba(0,0,0,0.04) 4px);"></div>
-  <div id="bethelCenter" style="position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);z-index:4;opacity:0;transition:opacity 0.8s ease;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;">
-    <span style="font-family:'DM Sans',sans-serif;font-size:clamp(28px,8vw,42px);font-weight:300;color:rgba(4,220,10,1);text-shadow:0 0 10px rgba(4,220,10,1),0 0 28px rgba(4,200,10,0.8),0 0 60px rgba(4,180,10,0.5);line-height:1;user-select:none;">×</span>
-    <img src="bethel-logo.jpg" alt="Bethel Lozana · Guatapé" style="width:clamp(100px,26vw,150px);height:auto;display:block;filter:invert(1);mix-blend-mode:screen;opacity:0.88;"/>
-  </div>
   <div id="journeyContent" style="position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(80px,20vh,160px) 20px clamp(80px,20vh,160px);gap:0;pointer-events:none;opacity:0;transition:opacity 0.8s ease;overflow:hidden;">
     <!-- TOP: KonXion logo -->
     <img src="konxion-logo.png" alt="KON.X.ION" style="width:clamp(260px,65vw,480px);height:auto;display:block;filter:brightness(0) invert(1) drop-shadow(0 0 10px rgba(4,220,10,1)) drop-shadow(0 0 28px rgba(4,200,10,0.7)) drop-shadow(0 0 60px rgba(4,180,10,0.4));"/>
@@ -2728,7 +2528,6 @@ document.addEventListener('gesturestart', function(e) {
       <div style="margin-bottom:16px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:300;letter-spacing:0.12em;color:rgba(255,255,255,0.45);" data-i18n="journey-ticket">Ticket · $35</div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
         <button id="contactBtn" onclick="openRsvpSheet()" data-i18n="next-date-btn" style="background:rgba(4,200,10,0.9);border:none;border-radius:999px;padding:14px 26px;min-height:44px;color:#000;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;font-weight:500;cursor:pointer;white-space:nowrap;">Next date coming soon</button>
-        <button onclick="openStay()" data-i18n="nav-cabins" style="background:rgba(4,200,10,0.9);border:none;border-radius:999px;padding:14px 48px;min-height:44px;color:#000;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;font-weight:500;cursor:pointer;white-space:nowrap;">Cabins</button>
         <div id="langBtnMobile" style="display:flex;align-items:center;gap:7px;">
           <span class="lang-opt-en" style="font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:0.1em;font-weight:400;color:rgba(255,255,255,0.92);transition:color 0.3s;display:flex;align-items:center;gap:4px;white-space:nowrap;">🇺🇸 EN</span>
           <div onclick="toggleLang()" style="width:36px;height:20px;border-radius:999px;background:rgba(4,200,10,0.12);border:0.5px solid rgba(4,200,10,0.45);position:relative;cursor:pointer;flex-shrink:0;">
@@ -2826,8 +2625,6 @@ function openJourney() {
   _journeyOpenTimers.push(setTimeout(() => {
     content.style.opacity = '1';
     content.style.pointerEvents = 'auto';
-    const bc = document.getElementById('bethelCenter');
-    if (bc) bc.style.opacity = '1';
     const tabBar = document.getElementById('tabBar');
     if (tabBar) { tabBar.style.opacity = '1'; tabBar.style.pointerEvents = 'all'; }
     const lb = document.getElementById('langBtn');
@@ -2860,8 +2657,6 @@ function closeJourney() {
 
   content.style.opacity      = '0';
   content.style.pointerEvents = 'none';
-  const bc = document.getElementById('bethelCenter');
-  if (bc) bc.style.opacity = '0';
   const rsvpBtn = document.getElementById('rsvpBtn');
   if (rsvpBtn) rsvpBtn.style.opacity = '0';
   const contactBtn = document.getElementById('contactBtn');
@@ -4217,144 +4012,6 @@ function closeShopDrop() {
   var arrow = document.getElementById('shopArrow');
   if (arrow) arrow.style.transform = '';
 }
-// ── Stay page ──
-// ── Cabin 4 photo modal ──
-var cabin4Photos = [
-  '1-cama-1.jpeg',
-  '1-cama-2.jpeg',
-  '1-cama-3.jpeg',
-  '1-cama-4.jpeg',
-  'dos-camas-1.jpeg',
-  '2-beds.jpeg',
-  '2-beds-2.jpeg',
-  '2-beds4.jpeg'
-];
-var cabin4Index = 0;
-
-function openCabin4Modal() {
-  const modal = document.getElementById('cabin4Modal');
-  modal.style.opacity = '1'; modal.style.pointerEvents = 'all';
-  cabin4Index = 0;
-  cabin4Render();
-  cabin4InitSwipe();
-}
-var cabin4TouchStartX = 0;
-function cabin4InitSwipe() {
-  const track = document.getElementById('cabin4Track');
-  track.ontouchstart = function(e) { cabin4TouchStartX = e.touches[0].clientX; };
-  track.ontouchend = function(e) {
-    const dx = e.changedTouches[0].clientX - cabin4TouchStartX;
-    if (Math.abs(dx) > 40) cabin4Slide(dx < 0 ? 1 : -1);
-  };
-}
-function closeCabin4Modal() {
-  const modal = document.getElementById('cabin4Modal');
-  modal.style.opacity = '0'; modal.style.pointerEvents = 'none';
-}
-function cabin4Render() {
-  const img = document.getElementById('cabin4Img');
-  const placeholder = document.getElementById('cabin4Placeholder');
-  const dots = document.getElementById('cabin4Dots');
-  const prev = document.getElementById('cabin4Prev');
-  const next = document.getElementById('cabin4Next');
-  if (cabin4Photos.length === 0) {
-    img.style.display = 'none'; placeholder.style.display = 'block';
-    prev.style.display = 'none'; next.style.display = 'none';
-    dots.innerHTML = ''; return;
-  }
-  img.src = cabin4Photos[cabin4Index];
-  img.style.display = 'block'; placeholder.style.display = 'none';
-  prev.style.display = cabin4Photos.length > 1 ? 'flex' : 'none';
-  next.style.display = cabin4Photos.length > 1 ? 'flex' : 'none';
-  dots.innerHTML = cabin4Photos.map((_, i) =>
-    `<div style="width:6px;height:6px;border-radius:999px;background:${i===cabin4Index?'rgba(4,200,10,0.9)':'rgba(255,255,255,0.2)'};transition:background 0.2s;"></div>`
-  ).join('');
-}
-function cabin4Slide(dir) {
-  cabin4Index = (cabin4Index + dir + cabin4Photos.length) % cabin4Photos.length;
-  cabin4Render();
-}
-
-// ── Cabin Luxury photo modal ──
-var cabinLuxPhotos = [
-  'luxury1.jpeg',
-  'luxury2.jpeg',
-  'luxury3.jpeg',
-  'luxury4.jpeg',
-  'luxury5.jpeg',
-  'jacuzzi-premiere.jpeg'
-];
-var cabinLuxIndex = 0;
-function openCabinLuxModal() {
-  const modal = document.getElementById('cabinLuxModal');
-  modal.style.opacity = '1'; modal.style.pointerEvents = 'all';
-  cabinLuxIndex = 0;
-  cabinLuxRender();
-  cabinLuxInitSwipe();
-}
-function closeCabinLuxModal() {
-  const modal = document.getElementById('cabinLuxModal');
-  modal.style.opacity = '0'; modal.style.pointerEvents = 'none';
-}
-function cabinLuxRender() {
-  const img = document.getElementById('cabinLuxImg');
-  const placeholder = document.getElementById('cabinLuxPlaceholder');
-  const dots = document.getElementById('cabinLuxDots');
-  const prev = document.getElementById('cabinLuxPrev');
-  const next = document.getElementById('cabinLuxNext');
-  if (cabinLuxPhotos.length === 0) {
-    img.style.display = 'none'; placeholder.style.display = 'block';
-    prev.style.display = 'none'; next.style.display = 'none';
-    dots.innerHTML = ''; return;
-  }
-  img.src = cabinLuxPhotos[cabinLuxIndex];
-  img.style.display = 'block'; placeholder.style.display = 'none';
-  prev.style.display = cabinLuxPhotos.length > 1 ? 'flex' : 'none';
-  next.style.display = cabinLuxPhotos.length > 1 ? 'flex' : 'none';
-  dots.innerHTML = cabinLuxPhotos.map((_, i) =>
-    `<div style="width:6px;height:6px;border-radius:999px;background:${i===cabinLuxIndex?'rgba(4,200,10,0.9)':'rgba(255,255,255,0.2)'};transition:background 0.2s;"></div>`
-  ).join('');
-}
-function cabinLuxSlide(dir) {
-  cabinLuxIndex = (cabinLuxIndex + dir + cabinLuxPhotos.length) % cabinLuxPhotos.length;
-  cabinLuxRender();
-}
-var cabinLuxTouchStartX = 0;
-function cabinLuxInitSwipe() {
-  const track = document.getElementById('cabinLuxTrack');
-  track.ontouchstart = function(e) { cabinLuxTouchStartX = e.touches[0].clientX; };
-  track.ontouchend = function(e) {
-    const dx = e.changedTouches[0].clientX - cabinLuxTouchStartX;
-    if (Math.abs(dx) > 40) cabinLuxSlide(dx < 0 ? 1 : -1);
-  };
-}
-
-function openStay() {
-  closeFestivalInfo();
-  closeGettingHere();
-  closeLineup();
-  closeShop();
-  closeAllDropdowns();
-  const page = document.getElementById('stayPage');
-  const scroll = document.getElementById('stayScroll');
-  const back = document.getElementById('stayBack');
-  page.style.opacity = '1'; page.style.pointerEvents = 'all';
-  requestAnimationFrame(() => {
-    if (scroll) { scroll.scrollTop = 1; setTimeout(() => { scroll.scrollTop = 0; }, 10); }
-  });
-  setTimeout(() => { back.style.opacity = '1'; }, 300);
-  startStayBg();
-  const tabBar = document.getElementById('tabBar');
-  if (tabBar) { tabBar.style.opacity = '1'; tabBar.style.pointerEvents = 'all'; }
-  const lb = document.getElementById('langBtn');
-  if (lb) { lb.style.opacity = '1'; lb.style.pointerEvents = ''; }
-  document.documentElement.classList.remove('entry-stay');
-  if (location.pathname === '/stay') {
-    history.replaceState({ stay: true }, '', '/stay');
-  } else {
-    history.pushState({ stay: true }, '', '/stay');
-  }
-}
 function closeStay() {
   const page = document.getElementById('stayPage');
   const back = document.getElementById('stayBack');
@@ -4905,7 +4562,7 @@ const translations = {
     'fi-capacity-title':'Capacity','fi-capacity-body':'120 people. An intimate experience.','fi-capacity-sub':'Intimate &amp; curated',
     'fi-dresscode-title':'Dress Code','fi-dresscode-val':'Casual',
     'bring-item-1':'Valid ID (18+)','bring-item-2':'RSVP confirmation','bring-item-3':'Comfortable footwear','bring-item-4':'Good energy',
-    'fi-admission-title':'Admission','fi-admission-body':'<span class="bullet-green">·</span> Day Pass — $35 USD<br><span class="bullet-green">·</span> Book a Cabin — Entry Included','fi-cabin-btn':'View Cabins',
+    'fi-admission-title':'Admission','fi-admission-body':'<span class="bullet-green">·</span> Day Pass — $35 USD','fi-cabin-btn':'View Cabins',
     'gh-title':'Getting Here','gh-loc-title':'Location','gh-medellin-title':'From Medellín',
     'gh-medellin-body':'Approximately 2 hours by car.<br>Take the highway toward El Peñol / Guatapé.',
     'gh-airport-title':'From José María Córdova Airport','gh-airport-body':'Approximately 1.5 hours by car.<br>Take the highway toward El Peñol / Guatapé.','gh-parking-title':'Parking','gh-parking-body':'Parking will be provided on site.',
@@ -4961,7 +4618,7 @@ const translations = {
     'fi-capacity-title':'Capacidad','fi-capacity-body':'120 personas. Una experiencia íntima.','fi-capacity-sub':'Íntimo y exclusivo',
     'fi-dresscode-title':'Código de Vestimenta','fi-dresscode-val':'Casual','fi-age-title':'Edad',
     'bring-item-1':'Cédula 18+','bring-item-2':'Confirmación de RSVP','bring-item-3':'Calzado cómodo','bring-item-4':'Buena energía',
-    'fi-admission-title':'Admisión','fi-admission-body':'<span class="bullet-green">·</span> Pase de día — COP 135,000<br><span class="bullet-green">·</span> Renta una cabaña — entrada gratis','fi-cabin-btn':'Ver Cabañas',
+    'fi-admission-title':'Admisión','fi-admission-body':'<span class="bullet-green">·</span> Pase de día — COP 135,000','fi-cabin-btn':'Ver Cabañas',
     'gh-title':'Cómo Llegar','gh-loc-title':'Ubicación','gh-medellin-title':'Desde Medellín',
     'gh-medellin-body':'Aproximadamente 2 horas en carro.<br>Toma la vía hacia El Peñol / Guatapé.',
     'gh-airport-title':'Desde el Aeropuerto José María Córdova','gh-airport-body':'Aproximadamente 1.5 horas en carro.<br>Toma la vía hacia El Peñol / Guatapé.','gh-parking-title':'Parqueadero','gh-parking-body':'Se proporcionará estacionamiento en el lugar.',
@@ -5058,9 +4715,9 @@ document.addEventListener('keydown', function(e) {
 
 // ── Map Picker ──
 var MAP_URLS = {
-  apple: 'https://maps.apple.com/?ll=6.2341,-75.1561&q=Bethel+Lozana&t=m',
-  google: 'https://www.google.com/maps?q=6.2341,-75.1561',
-  waze: 'https://waze.com/ul?ll=6.2341,-75.1561&navigate=yes'
+  apple: 'https://maps.apple.com/?q=Guatap%C3%A9,+Antioquia,+Colombia',
+  google: 'https://www.google.com/maps?q=Guatap%C3%A9,+Antioquia,+Colombia',
+  waze: 'https://waze.com/ul?q=Guatap%C3%A9%2C%20Antioquia%2C%20Colombia'
 };
 function getDefaultMap() {
   var saved = localStorage.getItem('konxion_preferred_map');
@@ -5094,9 +4751,6 @@ function pickMap(type) {
   window.open(MAP_URLS[type], '_blank');
 }
 
-if (location.pathname === '/stay') {
-  document.addEventListener('DOMContentLoaded', openStay);
-}
 if (location.pathname === '/eventinfo') {
   document.addEventListener('DOMContentLoaded', openFestivalInfo);
 }

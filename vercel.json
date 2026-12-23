@@ -2,10 +2,33 @@
   "buildCommand": "",
   "outputDirectory": ".",
   "rewrites": [
-    { "source": "/home", "destination": "/index.html" },
-    { "source": "/stay", "destination": "/index.html" },
-    { "source": "/eventinfo", "destination": "/index.html" },
-    { "source": "/gettinghere", "destination": "/index.html" },
-    { "source": "/shop", "destination": "/index.html" }
+    {
+      "source": "/home",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/eventinfo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/gettinghere",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/shop",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/stay",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/stay-page.html",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }

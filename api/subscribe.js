@@ -77,9 +77,8 @@ export default async function handler(req, res) {
         <div style="border:1px solid rgba(4,200,10,0.25);border-radius:10px;padding:20px;margin:0 0 28px;">
           <div style="font-size:11px;color:rgba(4,200,10,0.6);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:10px;">What's Coming</div>
           <div style="font-size:14px;color:rgba(255,255,255,0.7);line-height:1.9;">
-            Bethel Lozana, Guatapé<br>
-            Emerald reservoir · Bamboo dome cabins · Live music until 5AM<br>
-            <span style="color:#04c80a;">Limited to 120</span>
+            Next date announcement<br>
+            Lineup reveals · Early ticket access
           </div>
         </div>
         <a href="https://konxion.us" style="display:inline-block;background:rgba(4,200,10,0.9);color:#000;font-family:sans-serif;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;text-decoration:none;padding:14px 32px;border-radius:999px;">
